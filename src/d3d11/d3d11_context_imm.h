@@ -9,8 +9,8 @@ namespace dxvk {
   public:
     
     D3D11ImmediateContext(
-      D3D11Device*    parent,
-      Rc<DxvkDevice>  device);
+      D3D11Device*    pParent,
+      Rc<DxvkDevice>  Device);
     ~D3D11ImmediateContext();
     
     ULONG STDMETHODCALLTYPE AddRef() final;
@@ -50,7 +50,7 @@ namespace dxvk {
     
     void SynchronizeDevice();
     
-    void EmitCsChunk();
+    void EmitCsChunk() final;
     
   };
   
